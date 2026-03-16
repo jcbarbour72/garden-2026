@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 Garden Plan — Bonner Springs, KS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --soil: #3d2b1f;
+    --soil-light: #5c4033;
+    --leaf: #2d5a27;
+    --leaf-light: #4a7c42;
+    --leaf-pale: #e8f5e3;
+    --harvest: #c9773a;
+    --harvest-light: #f0a96a;
+    --cream: #faf6ef;
+    --stone: #d4c9b8;
+    --stone-dark: #9e8f7a;
+    --warning: #c0392b;
+    --sun: #e8b84b;
+    --sky: #6baed6;
+    --text: #2a1f14;
+    --text-muted: #6b5744;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--soil);
+    color: var(--cream);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(255,255,255,0.02) 20px,
+      rgba(255,255,255,0.02) 40px
+    );
+  }
+  .header-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+  .header h1 span { color: var(--harvest-light); }
+  .header .subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--stone);
+    margin-top: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+  .header-pills {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-top: 1.2rem;
+  }
+  .pill {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-family: 'DM Mono', monospace;
+    color: var(--stone);
+  }
+  .pill.green { background: rgba(45,90,39,0.5); border-color: var(--leaf-light); color: #a8d4a0; }
+  .pill.orange { background: rgba(201,119,58,0.3); border-color: var(--harvest); color: var(--harvest-light); }
+
+  /* NAV TABS */
+  .nav-tabs {
+    background: var(--soil-light);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-tabs button {
+    background: none;
+    border: none;
+    color: var(--stone);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.9rem 1.4rem;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-tabs button:hover { color: var(--cream); background: rgba(255,255,255,0.05); }
+  .nav-tabs button.active { color: var(--harvest-light); border-bottom-color: var(--harvest); background: rgba(201,119,58,0.1); }
+
+  /* MAIN */
+  .main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* SECTION TITLES */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--soil);
+    margin-bottom: 0.4rem;
+  }
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    margin-bottom: 1.8rem;
+  }
+
+  /* LESSON BOX */
+  .lesson-box {
+    background: linear-gradient(135deg, #fff9f0, #fff3e0);
+    border: 2px solid var(--harvest);
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 2rem;
+  }
+  .lesson-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--harvest);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .lesson-box p { font-size: 0.9rem; color: var(--text); line-height: 1.7; }
+  .lesson-box ul { margin: 0.5rem 0 0 1.2rem; font-size: 0.88rem; color: var(--text-muted); line-height: 1.8; }
+
+  /* BED GRID */
+  .beds-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  @media (max-width: 680px) { .beds-row { grid-template-columns: 1fr; } }
+
+  .bed-card {
+    background: #fff;
+    border-radius: 14px;
+    border: 2px solid var(--stone);
+    overflow: hidden;
+  }
+  .bed-header {
+    background: var(--leaf);
+    color: #fff;
+    padding: 0.9rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .bed-header h2 { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+  .bed-header .bed-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    background: rgba(255,255,255,0.15);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+  }
+
+  /* VISUAL BED MAP */
+  .bed-grid-visual {
+    display: grid;
+    gap: 3px;
+    padding: 1rem;
+    background: #f8f4ed;
+  }
+  .cell {
+    border-radius: 6px;
+    padding: 0.4rem 0.3rem;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1.3;
+    min-height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: default;
+    transition: transform 0.15s;
+  }
+  .cell:hover { transform: scale(1.04); z-index: 1; position: relative; }
+  .cell .icon { font-size: 1.2rem; }
+  .cell.potato { background: #c9a87c; color: #3d2000; border: 1.5px solid #9e7a4a; }
+  .cell.carrot { background: #f0a96a; color: #6b2a00; border: 1.5px solid #c97833; }
+  .cell.onion { background: #d4a8d0; color: #4a1a4a; border: 1.5px solid #9a629a; }
+  .cell.bean { background: #a8d4a0; color: #1a4a14; border: 1.5px solid #5c9c54; }
+  .cell.marigold { background: #fce38a; color: #7a4a00; border: 1.5px solid #e8b84b; }
+  .cell.radish { background: #f4a0b0; color: #6b0020; border: 1.5px solid #d45070; }
+  .cell.empty { background: #e8e0d4; color: #9e8f7a; border: 1.5px dashed #c4b8a8; }
+  .cell.greens { background: #b8e0b0; color: #1a4a14; border: 1.5px solid #5c9c54; }
+
+  .bed-legend {
+    padding: 0.8rem 1rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* CROP CARDS */
+  .crop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .crop-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1.5px solid var(--stone);
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .crop-card:hover { box-shadow: 0 4px 20px rgba(61,43,31,0.12); }
+  .crop-card-header {
+    padding: 1rem 1.2rem 0.8rem;
+    border-bottom: 1px solid var(--stone);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .crop-icon { font-size: 2rem; line-height: 1; }
+  .crop-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; }
+  .crop-method {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-top: 0.15rem;
+  }
+  .crop-body { padding: 1rem 1.2rem; }
+  .crop-dates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+  .date-box {
+    background: var(--leaf-pale);
+    border-radius: 8px;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.75rem;
+  }
+  .date-box .label { color: var(--text-muted); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.2rem; }
+  .date-box .val { font-family: 'DM Mono', monospace; font-weight: 500; color: var(--leaf); }
+  .date-box.harvest { background: #fff3e0; }
+  .date-box.harvest .val { color: var(--harvest); }
+  .crop-notes { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+  .crop-notes strong { color: var(--text); }
+
+  /* TIMELINE */
+  .timeline-wrap { overflow-x: auto; margin-bottom: 2rem; }
+  .timeline-table {
+    border-collapse: collapse;
+    min-width: 800px;
+    width: 100%;
+    font-size: 0.8rem;
+  }
+  .timeline-table th {
+    background: var(--soil);
+    color: var(--cream);
+    padding: 0.6rem 0.5rem;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+  .timeline-table th.crop-col { text-align: left; padding-left: 1rem; min-width: 130px; }
+  .timeline-table td { padding: 0.4rem 0.3rem; border-bottom: 1px solid var(--stone); }
+  .timeline-table td.crop-col {
+    padding-left: 1rem;
+    font-weight: 500;
+    font-size: 0.83rem;
+    white-space: nowrap;
+  }
+  .timeline-table tr:hover td { background: var(--leaf-pale); }
+  .bar {
+    border-radius: 4px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .bar.plant { background: var(--leaf); }
+  .bar.grow { background: var(--sky); opacity: 0.7; }
+  .bar.harvest { background: var(--harvest); }
+  .bar.empty { background: transparent; }
+
+  /* SCHEDULE TABLE */
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-bottom: 2rem;
+  }
+  .schedule-table th {
+    background: var(--soil);
+    color: var(--cream);
+    padding: 0.7rem 1rem;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+  .schedule-table td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--stone); }
+  .schedule-table tr:hover td { background: var(--leaf-pale); }
+  .schedule-table .month-row td {
+    background: var(--leaf);
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+  }
+  .action-badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+  }
+  .action-badge.plant { background: var(--leaf-pale); color: var(--leaf); border: 1px solid var(--leaf-light); }
+  .action-badge.harvest { background: #fff3e0; color: var(--harvest); border: 1px solid var(--harvest-light); }
+  .action-badge.maintain { background: #f0f0f8; color: #4a4a8a; border: 1px solid #9090d0; }
+  .action-badge.prep { background: #fdf0e0; color: #8a5a00; border: 1px solid #c9a060; }
+
+  /* TRACKER */
+  .tracker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+  }
+  .tracker-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1.5px solid var(--stone);
+    padding: 1.2rem;
+  }
+  .tracker-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .milestone-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .milestone-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    padding: 0.5rem 0.6rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .milestone-item:hover { background: var(--leaf-pale); }
+  .milestone-item.done { opacity: 0.55; }
+  .milestone-item.done .mi-text { text-decoration: line-through; color: var(--text-muted); }
+  .mi-check {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--stone-dark);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: #fff;
+    transition: all 0.15s;
+  }
+  .milestone-item.done .mi-check { background: var(--leaf); border-color: var(--leaf); }
+  .mi-date { font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--text-muted); white-space: nowrap; }
+
+  .notes-area {
+    background: #fff;
+    border-radius: 12px;
+    border: 1.5px solid var(--stone);
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+  .notes-area h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+    color: var(--soil);
+  }
+  .notes-area textarea {
+    width: 100%;
+    min-height: 120px;
+    border: 1.5px solid var(--stone);
+    border-radius: 8px;
+    padding: 0.8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--text);
+    resize: vertical;
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .notes-area textarea:focus { border-color: var(--leaf); }
+  .notes-area .save-btn {
+    margin-top: 0.6rem;
+    background: var(--leaf);
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .notes-area .save-btn:hover { background: var(--leaf-light); }
+  .save-confirm { font-size: 0.75rem; color: var(--leaf); margin-left: 0.8rem; opacity: 0; transition: opacity 0.3s; }
+  .save-confirm.show { opacity: 1; }
+
+  .progress-bar-wrap { margin-bottom: 1.8rem; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.4rem; }
+  .progress-bar {
+    height: 10px;
+    background: var(--stone);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--leaf), var(--harvest-light));
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  /* TIPS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .tip-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1.5px solid var(--stone);
+    padding: 1.1rem 1.2rem;
+  }
+  .tip-card .tip-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .tip-card h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; margin-bottom: 0.4rem; }
+  .tip-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.65; }
+
+  .alert-box {
+    background: #fff5f5;
+    border-left: 4px solid var(--warning);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+  .alert-box strong { color: var(--warning); }
+
+  .info-box {
+    background: var(--leaf-pale);
+    border-left: 4px solid var(--leaf);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <h1>2026 Garden Plan<br><span>Bonner Springs, KS</span></h1>
+    <div class="subtitle">📍 USDA Zone 6a · Last Frost ~Apr 15 · Two 4×8 Raised Beds (E→W) · 64 sq ft total</div>
+    <div class="header-pills">
+      <span class="pill green">🥔 Potatoes</span>
+      <span class="pill green">🥕 Carrots</span>
+      <span class="pill green">🧅 Onions</span>
+      <span class="pill green">🫘 Bush Beans</span>
+      <span class="pill green">🌼 Marigolds</span>
+      <span class="pill green">🌱 Radishes</span>
+      <span class="pill green">🥬 Leafy Greens</span>
+      <span class="pill orange">Back to Basics · 7 Crops · E→W Beds</span>
+    </div>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <button class="active" onclick="showTab('overview')">📋 Overview</button>
+  <button onclick="showTab('beds')">🪴 Bed Layout</button>
+  <button onclick="showTab('crops')">🌱 Crop Details</button>
+  <button onclick="showTab('schedule')">📅 Schedule</button>
+  <button onclick="showTab('tracker')">✅ Progress Tracker</button>
+  <button onclick="showTab('tips')">💡 Maintenance Tips</button>
+</div>
+
+<div class="main">
+
+  <!-- OVERVIEW TAB -->
+  <div class="tab-panel active" id="tab-overview">
+    <div class="lesson-box">
+      <h3>📚 What Your History Tells Us</h3>
+      <p><strong>2021 & 2022 were your bountiful years</strong> — and looking at the data, the reason is clear: you planted <strong>6–7 focused crops</strong> with manageable space allocations. You spent roughly $28–65 on inputs and got real harvests.</p>
+      <ul>
+        <li>2024 & 2025 had <strong>20+ crops</strong>, multiple bed types, trees, watermelon, pumpkins, strawberries — far too much to manage well.</li>
+        <li>Your 2021 formula was perfect: carrots, onions, tomatoes, lettuce, peppers, and marigolds. Simple, proven, kid-friendly.</li>
+        <li><strong>2026 plan:</strong> Strip back to your core 3 (potatoes, carrots, onions) + 3 proven companions. That's it.</li>
+      </ul>
+    </div>
+
+    <div class="section-title">The 2026 Strategy</div>
+    <div class="section-sub">Two 4×8 beds, 6 crops, maximum focus, minimum overwhelm</div>
+
+    <div class="beds-row">
+      <div class="tip-card">
+        <div class="tip-icon">🪴</div>
+        <h4>Bed A — Root + Greens</h4>
+        <p>Potatoes (west half) + Carrots (center) + Leafy Greens (east end). Beds run <strong>East→West</strong> — tall potatoes go on the west end so afternoon sun isn't blocked. Greens on the east end enjoy morning sun + afternoon shade, which prevents bolting.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🪴</div>
+        <h4>Bed B — Onions + Companions</h4>
+        <p>Onions (west half) + Bush Beans (center) + Radishes as early gap fillers + Marigolds at ends. East end of bed stays open for a late-season fall greens planting after beans finish in August.</p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>Why this works:</strong> Potatoes, carrots, and onions are all <em>hands-off</em> once planted. Leafy greens (lettuce, mustard greens) pull double duty — they're a spring crop and a fall crop, bookending the season. Greens planted on the shaded east end of beds in summer won't bolt as quickly. Bush beans are the kids' plant: fast, fun, easy to pick. Marigolds handle pest control passively.
+    </div>
+
+    <div class="section-title" style="margin-top:1.5rem;">At-a-Glance Timeline</div>
+    <div class="section-sub">Today is March 16, 2026 — you're right on time for spring prep</div>
+
+    <div class="timeline-wrap">
+      <table class="timeline-table">
+        <thead>
+          <tr>
+            <th class="crop-col">Crop</th>
+            <th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="crop-col">🥔 Potatoes</td>
+            <td></td>
+            <td><div class="bar plant">PLANT</div></td>
+            <td><div class="bar grow" style="background:#6baed6;opacity:0.7;color:#333;font-size:0.55rem;">growing</div></td>
+            <td><div class="bar grow" style="background:#6baed6;opacity:0.7;color:#333;font-size:0.55rem;">growing</div></td>
+            <td><div class="bar harvest">HARVEST</div></td>
+            <td><div class="bar harvest">HARVEST</div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="crop-col">🥕 Carrots</td>
+            <td><div class="bar plant" style="font-size:0.55rem;">SOW</div></td>
+            <td><div class="bar plant" style="font-size:0.55rem;">SOW 2nd</div></td>
+            <td><div class="bar grow" style="background:#6baed6;opacity:0.7;color:#333;font-size:0.55rem;">growing</div></td>
+            <td><div class="bar harvest">HARVEST</div></td>
+            <td><div class="bar harvest">HARVEST</div></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="crop-col">🧅 Onions</td>
+            <td><div class="bar plant" style="font-size:0.55rem;">SETS OUT</div></td>
+            <td><div class="bar grow" style="background:#6baed6;opacity:0.7;color:#333;font-size:0.55rem;">growing</div></td>
+            <td><div class="bar grow" style="background:#6baed6;opacity:0.7;color:#333;font-size:0.55rem;">growing</div></td>
+            <td><div class="bar grow" style="background:#6baed6;opacity:0.7;color:#333;font-size:0.55rem;">growing</div></td>
+            <td><div class="bar harvest">HARVEST</div></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="crop-col">🌱 Radishes</td>
+            <td><div class="bar plant" style="font-size:0.55rem;">SOW</div></td>
+            <td><div class="bar harvest" style="font-size:0.55rem;">DONE</div></td>
+            <td><div class="bar plant" style="font-size:0.55rem;">SOW 2nd</div></td>
+            <td><div class="bar harvest">HARVEST</div></td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="crop-col">🫘 Bush Beans</td>
+            <td></td>
+            <td></td>
+            <td><div class="bar plant">PLANT</div></td>
+            <td><div class="bar grow" style="background:#6baed6;opacity:0.7;color:#333;font-size:0.55rem;">growing</div></td>
+            <td><div class="bar harvest">HARVEST</div></td>
+            <td><div class="bar harvest">HARVEST</div></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td class="crop-col">🥬 Leafy Greens</td>
+            <td><div class="bar plant" style="font-size:0.55rem;">SOW</div></td>
+            <td><div class="bar harvest" style="font-size:0.55rem;">HARVEST</div></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td><div class="bar plant" style="font-size:0.55rem;">FALL SOW</div></td>
+            <td><div class="bar harvest" style="font-size:0.55rem;">FALL HVT</div></td>
+          </tr>
+          <tr>
+            <td class="crop-col">🌼 Marigolds</td>
+            <td></td>
+            <td></td>
+            <td><div class="bar plant">TRANSPLANT</div></td>
+            <td><div class="bar harvest" style="font-size:0.55rem;">blooming</div></td>
+            <td><div class="bar harvest" style="font-size:0.55rem;">blooming</div></td>
+            <td><div class="bar harvest" style="font-size:0.55rem;">blooming</div></td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- BEDS TAB -->
+  <div class="tab-panel" id="tab-beds">
+    <div class="section-title">Bed Layout — Visual Map</div>
+    <div class="section-sub">Each bed is 4 ft wide × 8 ft long, running <strong>East → West</strong> along the terrace. The <strong>west end</strong> gets tallest plants (potatoes) so afternoon sun isn't blocked. The <strong>east end</strong> gets shorter/cool-season crops. All measurements use a square-foot grid.</div>
+
+    <div class="alert-box">
+      <strong>⚠️ Potato Note:</strong> Potatoes don't thrive in typical raised bed soil if it's compacted or wet. Make sure Bed A has deep, loose, well-draining soil amended with compost. Hilling is required as they grow — leave room to mound soil up around stems.
+    </div>
+
+    <div class="beds-row">
+      <!-- BED A -->
+      <div class="bed-card">
+        <div class="bed-header">
+          <h2>🪴 Bed A — Roots + Greens</h2>
+          <span class="bed-tag">4×8 · 32 sq ft</span>
+        </div>
+        <!-- 8 rows × 4 cols = 32 cells, but we display as 4 cols × 8 rows -->
+        <!-- Top 4 rows = potatoes (16 sq ft), bottom 4 rows = carrots (16 sq ft) -->
+        <div class="bed-grid-visual" style="grid-template-columns: repeat(8,1fr);">
+          <div style="grid-column:1/-1;display:flex;justify-content:space-between;font-size:0.68rem;color:var(--text-muted);font-family:'DM Mono',monospace;padding:0.2rem 0.2rem;">
+            <span>☀️ WEST (tall plants / afternoon sun)</span><span>🌅 EAST (short / morning sun)</span>
+          </div>
+          <!-- Row 1 of 4: West=Potato, Center=Carrot, East=Greens -->
+          <div class="cell potato"><span class="icon">🥔</span>Potato</div>
+          <div class="cell potato"><span class="icon">🥔</span>Potato</div>
+          <div class="cell potato"><span class="icon">🥔</span>Potato</div>
+          <div class="cell carrot"><span class="icon">🥕</span>Carrot</div>
+          <div class="cell carrot"><span class="icon">🥕</span>Carrot</div>
+          <div class="cell carrot"><span class="icon">🥕</span>Carrot</div>
+          <div class="cell greens"><span class="icon">🥬</span>Greens</div>
+          <div class="cell greens"><span class="icon">🥬</span>Greens</div>
+          <!-- Row 2 -->
+          <div class="cell potato"><span class="icon">🥔</span>Potato</div>
+          <div class="cell potato"><span class="icon">🥔</span>Potato</div>
+          <div class="cell potato"><span class="icon">🥔</span>Potato</div>
+          <div class="cell carrot"><span class="icon">🥕</span>Carrot</div>
+          <div class="cell carrot"><span class="icon">🥕</span>Carrot</div>
+          <div class="cell carrot"><span class="icon">🥕</span>Carrot</div>
+          <div class="cell greens"><span class="icon">🥬</span>Greens</div>
+          <div class="cell greens"><span class="icon">🥬</span>Greens</div>
+          <!-- Row 3 -->
+          <div class="cell potato"><span class="icon">🥔</span>Potato</div>
+          <div class="cell potato"><span class="icon">🥔</span>Potato</div>
+          <div class="cell potato"><span class="icon">🥔</span>Potato</div>
+          <div class="cell carrot"><span class="icon">🥕</span>Carrot</div>
+          <div class="cell carrot"><span class="icon">🥕</span>Carrot</div>
+          <div class="cell carrot"><span class="icon">🥕</span>Carrot</div>
+          <div class="cell greens"><span class="icon">🥬</span>Greens</div>
+          <div class="cell greens"><span class="icon">🥬</span>Greens</div>
+          <!-- Row 4 -->
+          <div class="cell potato"><span class="icon">🥔</span>Potato</div>
+          <div class="cell potato"><span class="icon">🥔</span>Potato</div>
+          <div class="cell potato"><span class="icon">🥔</span>Potato</div>
+          <div class="cell carrot"><span class="icon">🥕</span>Carrot</div>
+          <div class="cell carrot"><span class="icon">🥕</span>Carrot</div>
+          <div class="cell carrot"><span class="icon">🥕</span>Carrot</div>
+          <div class="cell greens"><span class="icon">🥬</span>Greens</div>
+          <div class="cell greens"><span class="icon">🥬</span>Greens</div>
+          <div style="grid-column:1/-1;text-align:center;font-size:0.68rem;color:var(--text-muted);font-family:'DM Mono',monospace;padding:0.2rem 0;">↑ SOUTH EDGE (access path) / ↓ NORTH EDGE</div>
+        </div>
+        <div class="bed-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#c9a87c;border:1px solid #9e7a4a;"></div>Potatoes (12 sq ft · west end · ~8 seed potatoes)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f0a96a;border:1px solid #c97833;"></div>Carrots (12 sq ft · center)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#b8e0b0;border:1px solid #5c9c54;"></div>Leafy Greens (8 sq ft · east end)</div>
+        </div>
+      </div>
+
+      <!-- BED B -->
+      <div class="bed-card">
+        <div class="bed-header" style="background: var(--soil);">
+          <h2>🪴 Bed B — Companion Bed</h2>
+          <span class="bed-tag">4×8 · 32 sq ft</span>
+        </div>
+        <div class="bed-grid-visual" style="grid-template-columns: repeat(8,1fr);">
+          <div style="grid-column:1/-1;display:flex;justify-content:space-between;font-size:0.68rem;color:var(--text-muted);font-family:'DM Mono',monospace;padding:0.2rem 0.2rem;">
+            <span>☀️ WEST (onions / tall)</span><span>🌅 EAST (beans → fall greens)</span>
+          </div>
+          <!-- Row 1 of 4: West=Onion(4), Center-split=Beans(2), East=Radish/Greens(2) -->
+          <!-- Marigold bookends on west and east ends, row 1 only -->
+          <div class="cell marigold"><span class="icon">🌼</span>Marigold</div>
+          <div class="cell onion"><span class="icon">🧅</span>Onion</div>
+          <div class="cell onion"><span class="icon">🧅</span>Onion</div>
+          <div class="cell onion"><span class="icon">🧅</span>Onion</div>
+          <div class="cell radish"><span class="icon">🌱</span>Radish</div>
+          <div class="cell bean"><span class="icon">🫘</span>Beans</div>
+          <div class="cell bean"><span class="icon">🫘</span>Beans</div>
+          <div class="cell marigold"><span class="icon">🌼</span>Marigold</div>
+          <!-- Row 2 -->
+          <div class="cell onion"><span class="icon">🧅</span>Onion</div>
+          <div class="cell onion"><span class="icon">🧅</span>Onion</div>
+          <div class="cell onion"><span class="icon">🧅</span>Onion</div>
+          <div class="cell onion"><span class="icon">🧅</span>Onion</div>
+          <div class="cell radish"><span class="icon">🌱</span>Radish</div>
+          <div class="cell bean"><span class="icon">🫘</span>Beans</div>
+          <div class="cell bean"><span class="icon">🫘</span>Beans</div>
+          <div class="cell bean"><span class="icon">🫘</span>Beans</div>
+          <!-- Row 3 -->
+          <div class="cell onion"><span class="icon">🧅</span>Onion</div>
+          <div class="cell onion"><span class="icon">🧅</span>Onion</div>
+          <div class="cell onion"><span class="icon">🧅</span>Onion</div>
+          <div class="cell onion"><span class="icon">🧅</span>Onion</div>
+          <div class="cell radish"><span class="icon">🌱</span>Radish</div>
+          <div class="cell bean"><span class="icon">🫘</span>Beans</div>
+          <div class="cell bean"><span class="icon">🫘</span>Beans</div>
+          <div class="cell bean"><span class="icon">🫘</span>Beans</div>
+          <!-- Row 4: Marigold bookends bottom -->
+          <div class="cell marigold"><span class="icon">🌼</span>Marigold</div>
+          <div class="cell onion"><span class="icon">🧅</span>Onion</div>
+          <div class="cell onion"><span class="icon">🧅</span>Onion</div>
+          <div class="cell onion"><span class="icon">🧅</span>Onion</div>
+          <div class="cell radish"><span class="icon">🌱</span>Radish</div>
+          <div class="cell bean"><span class="icon">🫘</span>Beans</div>
+          <div class="cell bean"><span class="icon">🫘</span>Beans</div>
+          <div class="cell marigold"><span class="icon">🌼</span>Marigold</div>
+          <div style="grid-column:1/-1;text-align:center;font-size:0.68rem;color:var(--text-muted);font-family:'DM Mono',monospace;padding:0.2rem 0;">↑ SOUTH EDGE (access path) / ↓ NORTH EDGE · East end: replant with fall greens after radishes + beans clear in Aug</div>
+        </div>
+        <div class="bed-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#d4a8d0;border:1px solid #9a629a;"></div>Onions (16 sq ft · 4 per sq ft = ~64 sets)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#a8d4a0;border:1px solid #5c9c54;"></div>Bush Beans (8 sq ft)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f4a0b0;border:1px solid #d45070;"></div>Radishes (4 sq ft · early filler)</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#fce38a;border:1px solid #e8b84b;"></div>Marigolds (east + west ends)</div>
+          <div class="legend-item" style="font-size:0.72rem;color:var(--text-muted);font-style:italic;">East end: plant fall lettuce/greens after beans finish in Aug</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>Bed orientation note (E→W):</strong> Your terraced beds run east to west. This means tall plants should go on the <strong>west end</strong> of each bed — afternoon sun comes from the west and would otherwise cast a long shadow over shorter crops. Greens and radishes go on the <strong>east end</strong>, where they get full morning sun and gentle afternoon shade — perfect for cool-season crops. Potatoes and onions go west; carrots center; greens east.
+    </div>
+  </div>
+
+  <!-- CROPS TAB -->
+  <div class="tab-panel" id="tab-crops">
+    <div class="section-title">Crop Details & Notes</div>
+    <div class="section-sub">All dates calibrated for Bonner Springs, KS (Zone 6a, avg last frost Apr 15)</div>
+
+    <div class="crop-grid">
+
+      <div class="crop-card">
+        <div class="crop-card-header">
+          <div class="crop-icon">🥔</div>
+          <div>
+            <div class="crop-name">Potatoes</div>
+            <div class="crop-method">ROW METHOD · Bed A West End</div>
+          </div>
+        </div>
+        <div class="crop-body">
+          <div class="crop-dates">
+            <div class="date-box"><div class="label">Plant Outdoors</div><div class="val">Apr 1–10</div></div>
+            <div class="date-box"><div class="label">Space</div><div class="val">12" apart, 3–4" deep</div></div>
+            <div class="date-box harvest"><div class="label">Harvest Begins</div><div class="val">Late June</div></div>
+            <div class="date-box harvest"><div class="label">Full Harvest</div><div class="val">Jul–Aug</div></div>
+          </div>
+          <div class="crop-notes">
+            <strong>Buy:</strong> ~10 certified seed potatoes (Yukon Gold or Red Pontiac work great in KS). Cut into pieces with 2+ eyes, let dry 1–2 days before planting.<br><br>
+            <strong>Key task:</strong> "Hill" plants when foliage is 6–8" tall — mound soil up around stems. Repeat 2–3 times. This is what makes big yields. <em>Great job for kids!</em><br><br>
+            <strong>Harvest signal:</strong> When tops die back (yellow/brown), wait 2 weeks, then dig. No washing — cure in cool, dark spot 2 weeks before eating.
+          </div>
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <div class="crop-card-header">
+          <div class="crop-icon">🥕</div>
+          <div>
+            <div class="crop-name">Carrots</div>
+            <div class="crop-method">ROW METHOD · Bed A Center</div>
+          </div>
+        </div>
+        <div class="crop-body">
+          <div class="crop-dates">
+            <div class="date-box"><div class="label">1st Sow</div><div class="val">Mar 20–25</div></div>
+            <div class="date-box"><div class="label">2nd Sow</div><div class="val">Apr 15–20</div></div>
+            <div class="date-box harvest"><div class="label">1st Harvest</div><div class="val">Late May–Jun</div></div>
+            <div class="date-box harvest"><div class="label">2nd Harvest</div><div class="val">Jul–Aug</div></div>
+          </div>
+          <div class="crop-notes">
+            <strong>Buy:</strong> 1–2 packets of Nantes or Danvers variety (shorter, good for raised beds). Direct sow ¼" deep in rows 6" apart. Mix seeds with sand to spread thin.<br><br>
+            <strong>Critical step:</strong> Keep soil <em>consistently moist</em> for germination (10–21 days). Mulch lightly to help. Once 1" tall, thin to 2–3" apart.<br><br>
+            <strong>Kid task:</strong> Pulling carrots! Let them check one at harvest time. Carrots left in the ground after tops get hit by frost actually get sweeter.
+          </div>
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <div class="crop-card-header">
+          <div class="crop-icon">🧅</div>
+          <div>
+            <div class="crop-name">Onions</div>
+            <div class="crop-method">SFG GRID · Bed B West Half</div>
+          </div>
+        </div>
+        <div class="crop-body">
+          <div class="crop-dates">
+            <div class="date-box"><div class="label">Plant Sets</div><div class="val">Mar 20–Apr 1</div></div>
+            <div class="date-box"><div class="label">Space</div><div class="val">4" apart, 1" deep</div></div>
+            <div class="date-box harvest"><div class="label">Bunching Onions</div><div class="val">May–Jun</div></div>
+            <div class="date-box harvest"><div class="label">Bulb Onions</div><div class="val">Jul–Aug</div></div>
+          </div>
+          <div class="crop-notes">
+            <strong>Buy:</strong> 1 bag each of yellow bulb onion sets + white bunching sets (available at Walmart, Orscheln, or online). About 50–60 total sets for 16 sq ft.<br><br>
+            <strong>Tip:</strong> Plant with pointy end up, just below soil surface. If tops flop over naturally (called "lodging"), that means they're ready to harvest bulbs. Don't water for 2 weeks before harvest.<br><br>
+            <strong>Kid task:</strong> Pressing sets into pre-made holes. Very satisfying and easy for small hands.
+          </div>
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <div class="crop-card-header">
+          <div class="crop-icon">🫘</div>
+          <div>
+            <div class="crop-name">Bush Beans</div>
+            <div class="crop-method">ROW METHOD · Bed B Center-East</div>
+          </div>
+        </div>
+        <div class="crop-body">
+          <div class="crop-dates">
+            <div class="date-box"><div class="label">Direct Sow</div><div class="val">May 1–10</div></div>
+            <div class="date-box"><div class="label">Space</div><div class="val">6" apart, 1" deep</div></div>
+            <div class="date-box harvest"><div class="label">First Harvest</div><div class="val">Late Jun</div></div>
+            <div class="date-box harvest"><div class="label">Peak Harvest</div><div class="val">Jul–Aug</div></div>
+          </div>
+          <div class="crop-notes">
+            <strong>Buy:</strong> 1 packet Blue Lake Bush Bean seeds. No trellis needed (unlike pole beans). Very reliable in KS summers.<br><br>
+            <strong>Don't plant too early</strong> — beans want soil temp above 60°F or seeds rot. After last frost (Apr 15) wait 2 more weeks to be safe.<br><br>
+            <strong>Harvest tip:</strong> Pick every 2–3 days when beans reach pencil thickness. Don't let them get fat and starchy — regular picking keeps plants producing. <em>Perfect kid job!</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <div class="crop-card-header">
+          <div class="crop-icon">🌱</div>
+          <div>
+            <div class="crop-name">Radishes</div>
+            <div class="crop-method">GAP FILLER · Bed B + Edges</div>
+          </div>
+        </div>
+        <div class="crop-body">
+          <div class="crop-dates">
+            <div class="date-box"><div class="label">1st Sow</div><div class="val">Mar 20–25</div></div>
+            <div class="date-box"><div class="label">Space</div><div class="val">2" apart</div></div>
+            <div class="date-box harvest"><div class="label">1st Harvest</div><div class="val">~Apr 20</div></div>
+            <div class="date-box harvest"><div class="label">2nd Harvest</div><div class="val">Late May</div></div>
+          </div>
+          <div class="crop-notes">
+            <strong>Why include them:</strong> Radishes are done in 25 days, which gives kids a fast win early in the season. They also loosen soil as they grow, helping carrots nearby.<br><br>
+            <strong>Buy:</strong> 1 packet Cherry Belle or French Breakfast variety. Scatter in the row with onions early on — they'll be pulled before onions need the space.<br><br>
+            <strong>Don't let them bolt</strong> — harvest on time. Hot weather turns them pithy fast.
+          </div>
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <div class="crop-card-header">
+          <div class="crop-icon">🥬</div>
+          <div>
+            <div class="crop-name">Leafy Greens</div>
+            <div class="crop-method">EAST END · Bed A (spring + fall)</div>
+          </div>
+        </div>
+        <div class="crop-body">
+          <div class="crop-dates">
+            <div class="date-box"><div class="label">Spring Sow</div><div class="val">Mar 20–Apr 1</div></div>
+            <div class="date-box"><div class="label">Space</div><div class="val">6" apart (lettuce), 4" (mustard)</div></div>
+            <div class="date-box harvest"><div class="label">Spring Harvest</div><div class="val">Apr–Jun</div></div>
+            <div class="date-box harvest"><div class="label">Fall Sow / Harvest</div><div class="val">Aug 20 / Oct</div></div>
+          </div>
+          <div class="crop-notes">
+            <strong>What to grow:</strong> Loose-leaf lettuce (Buttercrunch, Black-Seeded Simpson) + Mustard Greens (Southern Giant Curled or Red Giant). Both are reliable in KS and bolt-resistant if shaded.<br><br>
+            <strong>East end advantage:</strong> Your E→W beds mean the east end of each bed gets afternoon shade from taller crops to the west. This is actually <em>ideal</em> for greens — it extends the harvest window by 2–3 weeks before bolting.<br><br>
+            <strong>Spring cut-and-come-again:</strong> Harvest outer leaves, don't pull the whole plant. Keeps producing for weeks. Once it bolts (sends up a flower stalk) in summer heat, pull and compost.<br><br>
+            <strong>Fall round:</strong> After beans finish in August, sow another round of lettuce and mustard in Bed B's east end. Fall greens are often the best of the year — cooler temps = sweeter, crispier leaves.<br><br>
+            <strong>Kid task:</strong> Picking salad leaves for dinner. Immediate, tangible reward.
+          </div>
+        </div>
+      </div>
+
+      <div class="crop-card">
+        <div class="crop-card-header">
+          <div class="crop-icon">🌼</div>
+          <div>
+            <div class="crop-name">Marigolds</div>
+            <div class="crop-method">COMPANION · 4 Corners of Bed B</div>
+          </div>
+        </div>
+        <div class="crop-body">
+          <div class="crop-dates">
+            <div class="date-box"><div class="label">Transplant</div><div class="val">After May 1</div></div>
+            <div class="date-box"><div class="label">Buy</div><div class="val">6-pack seedlings</div></div>
+            <div class="date-box harvest"><div class="label">Blooms</div><div class="val">Jun–Sep</div></div>
+            <div class="date-box harvest"><div class="label">Benefit</div><div class="val">Pest deterrent</div></div>
+          </div>
+          <div class="crop-notes">
+            <strong>Why marigolds:</strong> They repel aphids, beetles, and nematodes. They're proven companions that showed up in your successful 2022 garden. Low effort, high reward.<br><br>
+            <strong>Buy:</strong> A 6-pack of French or African marigolds at any garden center in late April. Plant 4 at the corners of Bed B after last frost.<br><br>
+            <strong>Kid task:</strong> Deadheading spent blooms (pinching off old flowers) extends blooming season. Simple and satisfying.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCHEDULE TAB -->
+  <div class="tab-panel" id="tab-schedule">
+    <div class="section-title">Week-by-Week Planting Schedule</div>
+    <div class="section-sub">Bonner Springs, KS · Average Last Frost: April 15 · Zone 6a</div>
+
+    <table class="schedule-table">
+      <thead>
+        <tr><th>Date</th><th>Action</th><th>Crop / Task</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr class="month-row"><td colspan="4">🌱 MARCH (Now!)</td></tr>
+        <tr>
+          <td>Mar 16–20</td>
+          <td><span class="action-badge prep">PREP</span></td>
+          <td>Bed Prep</td>
+          <td>Loosen soil 12" deep in both beds. Add 2–3" compost, work in. Let settle 1 week.</td>
+        </tr>
+        <tr>
+          <td>Mar 20–22</td>
+          <td><span class="action-badge plant">PLANT</span></td>
+          <td>🧅 Onion Sets</td>
+          <td>Plant yellow bulb + white bunching sets in Bed B west half. 4" apart, 1" deep. Pointy end up.</td>
+        </tr>
+        <tr>
+          <td>Mar 20–22</td>
+          <td><span class="action-badge plant">PLANT</span></td>
+          <td>🥕 Carrots (1st sow)</td>
+          <td>Direct sow in rows across Bed A center section. ¼" deep, rows 6" apart. Water daily until germination (10–21 days).</td>
+        </tr>
+        <tr>
+          <td>Mar 20–22</td>
+          <td><span class="action-badge plant">PLANT</span></td>
+          <td>🌱 Radishes (1st sow)</td>
+          <td>Scatter in empty spots between onions in Bed B. Mark rows so you know where carrots/onions are.</td>
+        </tr>
+        <tr>
+          <td>Mar 20–25</td>
+          <td><span class="action-badge plant">PLANT</span></td>
+          <td>🥬 Leafy Greens (spring)</td>
+          <td>Direct sow or transplant lettuce and mustard greens into east end of Bed A (8 sq ft). Sow lettuce ¼" deep, thin to 6" apart. Mustard 4" apart. These are hardy and can handle a light frost.</td>
+        </tr>
+        <tr>
+          <td>Mar 27</td>
+          <td><span class="action-badge prep">PREP</span></td>
+          <td>Buy Seed Potatoes</td>
+          <td>Purchase certified seed potatoes. Cut into egg-sized pieces, each with 2 eyes. Spread on newspaper indoors to "cure" for 3–5 days.</td>
+        </tr>
+
+        <tr class="month-row"><td colspan="4">🌸 APRIL</td></tr>
+        <tr>
+          <td>Apr 1–5</td>
+          <td><span class="action-badge plant">PLANT</span></td>
+          <td>🥔 Potatoes</td>
+          <td>Plant in Bed A west end in 2 rows running north-south. Dig 4" trenches, place every 12", cover. Soil should be workable and 45°F+.</td>
+        </tr>
+        <tr>
+          <td>Apr 5–10</td>
+          <td><span class="action-badge maintain">MAINTAIN</span></td>
+          <td>🥕 Thin Carrots</td>
+          <td>If seedlings are up, thin to 2–3" apart. Don't pull — snip with scissors to avoid disturbing roots.</td>
+        </tr>
+        <tr>
+          <td>~Apr 15–20</td>
+          <td><span class="action-badge harvest">HARVEST</span></td>
+          <td>🌱 Radishes (1st batch)</td>
+          <td>Check size — pull when marble to golf ball size. Don't wait or they get pithy. Let kids hunt for them!</td>
+        </tr>
+        <tr>
+          <td>Apr 15–20</td>
+          <td><span class="action-badge plant">PLANT</span></td>
+          <td>🥕 Carrots (2nd sow)</td>
+          <td>Succession sow another row of carrots for a later harvest window. Same method.</td>
+        </tr>
+        <tr>
+          <td>Apr 15–20</td>
+          <td><span class="action-badge maintain">MAINTAIN</span></td>
+          <td>🥔 Potato Check</td>
+          <td>Watch for green shoots emerging. Once 6–8" tall, begin hilling (mound soil around stems). First hilling session.</td>
+        </tr>
+        <tr>
+          <td>Apr 20–25</td>
+          <td><span class="action-badge maintain">MAINTAIN</span></td>
+          <td>General Weed</td>
+          <td>Weed all beds. Apply 2" straw mulch around carrots and onions to suppress future weeds and hold moisture.</td>
+        </tr>
+
+        <tr class="month-row"><td colspan="4">☀️ MAY</td></tr>
+        <tr>
+          <td>May 1–5</td>
+          <td><span class="action-badge maintain">MAINTAIN</span></td>
+          <td>🥔 2nd Hilling</td>
+          <td>Potato stems should be 6–8" above last hill. Add more soil. Leave top 2–3" of greenery exposed.</td>
+        </tr>
+        <tr>
+          <td>May 1–10</td>
+          <td><span class="action-badge plant">PLANT</span></td>
+          <td>🫘 Bush Beans</td>
+          <td>Direct sow after last frost danger passes. Plant 1" deep, 6" apart in 2 rows across Bed B center-east section.</td>
+        </tr>
+        <tr>
+          <td>May 5–10</td>
+          <td><span class="action-badge plant">PLANT</span></td>
+          <td>🌼 Marigolds</td>
+          <td>Buy 6-pack transplants from garden center. Plant 4 at corners of Bed B. Water in well.</td>
+        </tr>
+        <tr>
+          <td>May 10–20</td>
+          <td><span class="action-badge plant">PLANT</span></td>
+          <td>🌱 Radishes (2nd sow)</td>
+          <td>Optional second sowing where radishes were pulled. These will be done by early June.</td>
+        </tr>
+        <tr>
+          <td>May 15–20</td>
+          <td><span class="action-badge maintain">MAINTAIN</span></td>
+          <td>🧅 Onion Weed + Feed</td>
+          <td>Onions hate competition. Careful hand-weeding around sets. Optional: side-dress with balanced fertilizer (10-10-10) around perimeter.</td>
+        </tr>
+        <tr>
+          <td>Late May</td>
+          <td><span class="action-badge harvest">HARVEST</span></td>
+          <td>🥕 Carrots (1st sow)</td>
+          <td>Baby carrots can be pulled starting at 60 days from sowing. Check one — if it's the right size, harvest the row.</td>
+        </tr>
+
+        <tr class="month-row"><td colspan="4">🌻 JUNE</td></tr>
+        <tr>
+          <td>Early Jun</td>
+          <td><span class="action-badge maintain">MAINTAIN</span></td>
+          <td>🥔 3rd Hilling (final)</td>
+          <td>Last round of hilling. Plants may start to flower — that's fine. Flowers can be removed to direct energy to tubers.</td>
+        </tr>
+        <tr>
+          <td>Mid Jun</td>
+          <td><span class="action-badge harvest">HARVEST</span></td>
+          <td>🫘 Bush Beans begin</td>
+          <td>Pick beans when pencil-thin before seeds bulge. Harvest every 2–3 days. Don't let them go to seed — keeps plant producing.</td>
+        </tr>
+        <tr>
+          <td>Late Jun</td>
+          <td><span class="action-badge harvest">HARVEST</span></td>
+          <td>🧅 Bunching Onions</td>
+          <td>Pull bunching onions (green onions) anytime tops look full. Leave bulb onions to continue sizing up.</td>
+        </tr>
+        <tr>
+          <td>Late Jun</td>
+          <td><span class="action-badge maintain">MAINTAIN</span></td>
+          <td>General Maintenance</td>
+          <td>Water deeply 1–2x per week (1" per week total). Weed. Check for pests. Deadhead marigolds.</td>
+        </tr>
+
+        <tr class="month-row"><td colspan="4">🥵 JULY (Peak Season)</td></tr>
+        <tr>
+          <td>Early Jul</td>
+          <td><span class="action-badge maintain">MAINTAIN</span></td>
+          <td>🥔 Stop Watering</td>
+          <td>When potato tops start yellowing, reduce watering. Plants are sending energy to tubers now. Overwatering at this stage causes rot.</td>
+        </tr>
+        <tr>
+          <td>Mid Jul</td>
+          <td><span class="action-badge harvest">HARVEST</span></td>
+          <td>🥔 "New" Potatoes</td>
+          <td>Carefully reach into soil edge and pull a few small tubers for "new" potatoes — a kid favorite! Don't disturb main plant yet.</td>
+        </tr>
+        <tr>
+          <td>Mid–Late Jul</td>
+          <td><span class="action-badge harvest">HARVEST</span></td>
+          <td>🧅 Bulb Onions</td>
+          <td>When tops fall over on their own, tops dry at the neck, and skin is papery — pull and lay in a dry, airy spot for 2–3 weeks to cure.</td>
+        </tr>
+        <tr>
+          <td>Jul</td>
+          <td><span class="action-badge harvest">HARVEST</span></td>
+          <td>🥕 Carrots (2nd sow)</td>
+          <td>Pull a test carrot. If size is good, harvest the row. Carrots can stay in ground a few extra weeks — they won't go bad.</td>
+        </tr>
+        <tr>
+          <td>Jul</td>
+          <td><span class="action-badge harvest">HARVEST</span></td>
+          <td>🫘 Bush Beans</td>
+          <td>Continue regular picking. Beans may slow in extreme heat — normal. Water deeply and they'll bounce back.</td>
+        </tr>
+
+        <tr class="month-row"><td colspan="4">🍂 AUGUST</td></tr>
+        <tr>
+          <td>Early–Mid Aug</td>
+          <td><span class="action-badge harvest">HARVEST</span></td>
+          <td>🥔 Full Potato Harvest</td>
+          <td>Once tops are fully dead (brown), wait 10–14 more days for skins to set. Then dig! Use a fork, not a spade. Cure in cool, dark place.</td>
+        </tr>
+        <tr>
+          <td>Aug</td>
+          <td><span class="action-badge maintain">MAINTAIN</span></td>
+          <td>Season Wind-Down</td>
+          <td>Pull spent bean plants. Compost old onion tops. Begin planning fall bed cleanup. Soil amendment for next year.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TRACKER TAB -->
+  <div class="tab-panel" id="tab-tracker">
+    <div class="section-title">Progress Tracker</div>
+    <div class="section-sub">Check off milestones as you complete them. Notes are saved in your browser.</div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-label">
+        <span>Season Progress</span>
+        <span id="progress-text">0 of 30 tasks complete</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="tracker-grid" id="tracker-grid">
+      <!-- Dynamically generated -->
+    </div>
+
+    <div class="notes-area">
+      <h3>📓 Garden Journal</h3>
+      <textarea id="garden-notes" placeholder="Record observations, what worked, what didn't, pest issues, weather notes, harvest amounts..."></textarea>
+      <div style="display:flex;align-items:center;margin-top:0.6rem;">
+        <button class="save-btn" onclick="saveNotes()">Save Notes</button>
+        <span class="save-confirm" id="save-confirm">✓ Saved!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS TAB -->
+  <div class="tab-panel" id="tab-tips">
+    <div class="section-title">Maintenance Tips & Lessons Learned</div>
+    <div class="section-sub">Based on your garden history and KS growing conditions</div>
+
+    <div class="alert-box">
+      <strong>Top Reason for Recent Failures:</strong> Overplanting. When you have 20+ crops, none of them get the attention they need at the right time. Two focused beds with 7 crops means every plant can be cared for properly. Resist the urge to add more this year.
+    </div>
+
+    <div class="alert-box" style="border-color:#7a4a00;background:#fffaf0;">
+      <strong style="color:#7a4a00;">⚠️ Aggressive Creeping Grass — Read This First:</strong> In Bonner Springs the most likely culprits are <strong>Bermudagrass</strong> (spreads via underground rhizomes AND above-ground stolons — it will climb over and under your bed walls) and/or <strong>Tall Fescue</strong>. Standard mulch alone will <em>not</em> stop either one. You need a layered defense. See the dedicated weed prevention cards below.
+    </div>
+
+    <div class="section-title" style="font-size:1.1rem;margin-bottom:0.3rem;">🛡️ Creeping Grass Defense — Layered Strategy</div>
+    <div class="section-sub">Use all four layers together. Any single layer alone will fail against Bermudagrass.</div>
+
+    <div class="tips-grid" style="margin-bottom:0.5rem;">
+      <div class="tip-card" style="border-color:#7a4a00;border-width:2px;">
+        <div class="tip-icon">1️⃣</div>
+        <h4>Bed Walls + Liner (Physical Barrier)</h4>
+        <p><strong>This is your first line of defense.</strong> Line the inside walls and bottom of each raised bed with <strong>hardware cloth (½" mesh)</strong> before filling with soil. This stops underground rhizomes from pushing up through the bottom. Overlap seams by 6". For the walls, a layer of <strong>cardboard or landscape fabric stapled to the inside</strong> of the frame slows lateral rhizome entry at soil level. Replace cardboard each year — it degrades.</p>
+      </div>
+      <div class="tip-card" style="border-color:#7a4a00;border-width:2px;">
+        <div class="tip-icon">2️⃣</div>
+        <h4>Perimeter Trench or Edge Barrier</h4>
+        <p>Dig a <strong>4–6" trench around each bed perimeter</strong> and install a <strong>steel or aluminum landscape edging strip</strong> at least 5–6" deep. Bermudagrass rhizomes typically travel in the top 4" of soil. A metal edge sunk 6" deep and sticking 1" above grade physically blocks horizontal spread. Re-check and re-seat the edging each spring — frost heave can lift it. This is the single most effective above-soil-grade intervention.</p>
+      </div>
+      <div class="tip-card" style="border-color:#7a4a00;border-width:2px;">
+        <div class="tip-icon">3️⃣</div>
+        <h4>Smother Mulch (3–4" Straw)</h4>
+        <p>Inside the bed, maintain a <strong>3–4" layer of weed-free straw mulch</strong> at all times (not hay — hay has seeds). Pull back to plant, then re-cover around stems. This smothers any grass seeds that blow in and makes hand-pulling the occasional intruder much easier — you can see and grab runners before they establish roots. Do <em>not</em> use wood chip mulch near root vegetables (potatoes/carrots) — it acidifies soil and harbors slugs.</p>
+      </div>
+      <div class="tip-card" style="border-color:#7a4a00;border-width:2px;">
+        <div class="tip-icon">4️⃣</div>
+        <h4>Weekly Perimeter Patrol</h4>
+        <p>Set a <strong>standing weekly task</strong>: walk the outside perimeter of both beds and hand-pull any grass stolons that are creeping toward the bed frame. Catching a runner when it's 3" long takes 10 seconds. Letting it go for 3 weeks means it's rooted in 4 places and takes 20 minutes. <em>Great kid job</em> — turn it into a "grass monster hunt." Consistency is everything with Bermudagrass.</p>
+      </div>
+      <div class="tip-card" style="border-color:#7a4a00;border-width:2px;">
+        <div class="tip-icon">5️⃣</div>
+        <h4>Grass-Free Zone Around Beds</h4>
+        <p>Maintain a <strong>12–18" bare-soil or mulched buffer</strong> around each bed. Mow very short right up to the bed edges, then apply a <strong>thick layer of wood chips or gravel</strong> in the buffer strip. Bermudagrass hates losing contact with soil. An exposed, dry buffer strip dramatically reduces how many runners reach the bed. You can also use a <strong>pre-emergent herbicide</strong> (like corn gluten meal for organic, or Preen) in this buffer zone only — never inside the bed.</p>
+      </div>
+      <div class="tip-card" style="border-color:#7a4a00;border-width:2px;">
+        <div class="tip-icon">⚡</div>
+        <h4>Nuclear Option (If Already Infested)</h4>
+        <p>If Bermudagrass is already growing inside the bed, <strong>solarization</strong> is your best weapon before the season: cover the bed with clear plastic sheeting and seal the edges with soil for <strong>6–8 weeks in summer heat</strong> (June–July). Soil temps under clear plastic hit 130–140°F and kill rhizomes down to 6". Only do this to an empty bed. After removing the plastic, wait 2 weeks before replanting to let the soil breathe. This nuclear option is why you plan bed prep <em>before</em> infestation, not after.</p>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-bottom:2rem;">
+      <strong>Priority order for this spring:</strong> If you're setting up beds fresh, do the hardware cloth bottom + perimeter metal edging NOW before filling with soil — it's nearly impossible to retrofit. If beds are already built, focus on the perimeter trench edging + weekly patrol + straw mulch. The edging alone, done properly, stops 80% of the problem.
+    </div>
+
+    <div class="section-title" style="font-size:1.1rem;margin-bottom:0.3rem;">🌱 General Maintenance Tips</div>
+    <div class="section-sub">Growing conditions and care notes for Bonner Springs, KS</div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">💧</div>
+        <h4>Watering</h4>
+        <p>1 inch per week is the rule. Water deeply and less frequently — this builds deep roots. Morning watering is best. Avoid wetting leaves. In July heat, you may need 1.5" per week.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌿</div>
+        <h4>Mulching</h4>
+        <p>Apply 2–3" of straw mulch after planting. This is the single best low-maintenance move — suppresses weeds, holds moisture, moderates soil temp. Your 2022 plan noted straw mulch. Use it!</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🐛</div>
+        <h4>Pest Prevention</h4>
+        <p>Marigolds handle most soft-bodied pests. Check under leaves weekly for aphid clusters — knock off with water. Watch for Colorado Potato Beetle on potato leaves — hand-pick into soapy water.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🧒</div>
+        <h4>Kid Jobs</h4>
+        <p>Hilling potatoes, pressing in onion sets, pulling radishes, picking beans, deadheading marigolds, and watering with a hose are all perfect kid tasks. Assign each child a "zone" of the bed.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🌡️</div>
+        <h4>KS Weather Risks</h4>
+        <p>Watch for late frost after planting. Keep old sheets handy to cover beds if temps drop below 32°F in April. July heat stress is normal — don't overwater beans in extreme heat, they need to rest.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🧪</div>
+        <h4>Soil Health</h4>
+        <p>Before anything, if you haven't tested in 2+ years, grab a $15 KSU Extension soil test. Bonner Springs clay soil may need lime adjustment. Add 2–3" compost every spring regardless.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🥬</div>
+        <h4>Greens: Spring + Fall Strategy</h4>
+        <p>Plant greens <em>twice</em>: spring (Mar–Jun) and fall (Aug–Oct). KS summers are too hot for good greens — they bolt fast. But spring and fall seasons are excellent. The east-end afternoon shade in your E→W beds buys you extra weeks before bolting.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🔄</div>
+        <h4>Crop Rotation (2027)</h4>
+        <p>Don't plant potatoes or carrots in the same bed next year. Rotate: move roots to Bed B and onions/beans to Bed A. This breaks pest and disease cycles.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📸</div>
+        <h4>Document Everything</h4>
+        <p>Take a photo from the same spot every week. Write down planting dates and first harvest dates in the Journal tab. Your 2021–2022 records helped identify what worked. Keep that habit.</p>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🛒</div>
+        <h4>What to Buy (This Week)</h4>
+        <p>Onion sets · Carrot seeds (Nantes/Danvers) · Radish seeds · Lettuce seeds (loose-leaf) · Mustard Greens seeds · Bush Bean seeds · Certified seed potatoes · Compost (2–3 bags) · Straw mulch (1 bale). Buy marigold transplants in late April.</p>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>The 2021–2022 Formula that worked:</strong> Small crop list · planted on time · straw mulch · consistent watering · marigolds as companions · didn't try to do too much. That's the entire secret. You already know how to do this. Stick to the plan.
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// Tab switching
+function showTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// Tracker data
+const milestones = [
+  { group: '🌱 March', items: [
+    { id: 'm1', date: 'Mar 16–20', text: 'Loosen and amend both beds with compost' },
+    { id: 'm2', date: 'Mar 20', text: 'Buy onion sets, carrot seeds, radish seeds' },
+    { id: 'm3', date: 'Mar 20–22', text: 'Plant onion sets in Bed B (north half)' },
+    { id: 'm4', date: 'Mar 20–22', text: 'Sow carrot seeds (1st round) in Bed A (south half)' },
+    { id: 'm5', date: 'Mar 20–22', text: 'Scatter radish seeds in Bed B gaps' },
+    { id: 'm5b', date: 'Mar 20–25', text: 'Sow lettuce + mustard greens in Bed A east end' },
+    { id: 'm6', date: 'Mar 27', text: 'Buy certified seed potatoes & begin curing indoors' },
+  ]},
+  { group: '🌸 April', items: [
+    { id: 'm7', date: 'Apr 1–5', text: 'Plant seed potatoes in Bed A (north half)' },
+    { id: 'm8', date: 'Apr 5–10', text: 'Thin carrot seedlings to 2–3" apart' },
+    { id: 'm9', date: 'Apr 15', text: 'Harvest 1st round of radishes 🎉' },
+    { id: 'm10', date: 'Apr 15–20', text: 'Sow carrots 2nd round (succession planting)' },
+    { id: 'm11', date: 'Apr 15–20', text: '1st potato hilling when foliage is 6–8" tall' },
+    { id: 'm12', date: 'Apr 20–25', text: 'Weed all beds, apply straw mulch' },
+  ]},
+  { group: '☀️ May', items: [
+    { id: 'm13', date: 'May 1', text: '2nd potato hilling' },
+    { id: 'm14', date: 'May 1–10', text: 'Direct sow bush beans in Bed B (south half)' },
+    { id: 'm15', date: 'May 5–10', text: 'Plant marigold transplants at Bed B corners' },
+    { id: 'm16', date: 'Late May', text: '1st carrot harvest (pull test carrot first)' },
+    { id: 'm17', date: 'Late May', text: 'Side-dress onions with balanced fertilizer (optional)' },
+  ]},
+  { group: '🌻 June', items: [
+    { id: 'm18', date: 'Early Jun', text: '3rd (final) potato hilling' },
+    { id: 'm19', date: 'Mid Jun', text: 'Begin harvesting bush beans (every 2–3 days)' },
+    { id: 'm20', date: 'Late Jun', text: 'Pull bunching/green onions as needed' },
+    { id: 'm21', date: 'Jun', text: 'Deadhead marigolds (remove spent blooms)' },
+  ]},
+  { group: '🥵 July', items: [
+    { id: 'm22', date: 'Early Jul', text: 'Reduce potato watering as tops yellow' },
+    { id: 'm23', date: 'Mid Jul', text: '"New" potato mini harvest (reach in carefully)' },
+    { id: 'm24', date: 'Mid–Late Jul', text: 'Harvest bulb onions when tops fall & necks dry' },
+    { id: 'm25', date: 'Jul', text: 'Harvest 2nd round carrots' },
+    { id: 'm26', date: 'Jul', text: 'Continue regular bean picking' },
+  ]},
+  { group: '🍂 August', items: [
+    { id: 'm27', date: 'Early Aug', text: 'Wait 2 weeks after potato tops die, then dig potatoes' },
+    { id: 'm28', date: 'Aug', text: 'Cure potatoes in cool, dark spot 2 weeks' },
+    { id: 'm28b', date: 'Aug 15–25', text: 'Sow fall lettuce + mustard in Bed B east end' },
+    { id: 'm29', date: 'Aug', text: 'Pull spent plants, compost debris' },
+    { id: 'm30', date: 'Late Aug', text: 'Add fall compost, plan bed rotation for 2027' },
+  ]},
+];
+
+let checked = JSON.parse(localStorage.getItem('garden2026_checked') || '{}');
+
+function renderTracker() {
+  const grid = document.getElementById('tracker-grid');
+  grid.innerHTML = '';
+  let total = 0, done = 0;
+
+  milestones.forEach(group => {
+    const card = document.createElement('div');
+    card.className = 'tracker-card';
+    card.innerHTML = `<h3>${group.group}</h3><ul class="milestone-list"></ul>`;
+    const ul = card.querySelector('ul');
+
+    group.items.forEach(item => {
+      total++;
+      const isDone = !!checked[item.id];
+      if (isDone) done++;
+
+      const li = document.createElement('li');
+      li.className = 'milestone-item' + (isDone ? ' done' : '');
+      li.innerHTML = `
+        <div class="mi-check">${isDone ? '✓' : ''}</div>
+        <div style="flex:1">
+          <div class="mi-text">${item.text}</div>
+          <div class="mi-date">${item.date}</div>
+        </div>
+      `;
+      li.addEventListener('click', () => {
+        checked[item.id] = !checked[item.id];
+        localStorage.setItem('garden2026_checked', JSON.stringify(checked));
+        renderTracker();
+      });
+      ul.appendChild(li);
+    });
+
+    grid.appendChild(card);
+  });
+
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${done} of ${total} tasks complete`;
+}
+
+function saveNotes() {
+  const notes = document.getElementById('garden-notes').value;
+  localStorage.setItem('garden2026_notes', notes);
+  const confirm = document.getElementById('save-confirm');
+  confirm.classList.add('show');
+  setTimeout(() => confirm.classList.remove('show'), 2000);
+}
+
+// Load saved notes
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('garden2026_notes');
+  if (saved) document.getElementById('garden-notes').value = saved;
+  renderTracker();
+});
+</script>
+</body>
+</html>
